@@ -28,6 +28,7 @@ def test_init_run_report_records_core_request_fields(tmp_path: Path) -> None:
         dry_run=False,
         no_captions=False,
         no_ambience=True,
+        no_hook=False,
         brand_name="My Channel",
         accent_color="#ff00aa",
     )

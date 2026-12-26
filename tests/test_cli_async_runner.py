@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
-from click.exceptions import Exit
+from typer import Exit
 
 from ffmpeg_ai import cli
 from ffmpeg_ai import pipeline
