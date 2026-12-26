@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-tk
+      - run: uv venv --python ${{ matrix.python }} && uv pip install -e ".[dev]"
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync ruff check src/
+        continue-on-error: true
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - name: install the wheel cleanly and check .env in the current folder is read
+        run: |
+          uv tool install dist/*.whl
+          mkdir /tmp/run && cd /tmp/run
+          ffmpeg-ai --help
+          echo 'OPENROUTER_API_KEY=from-dotenv' > .env
+          "$(uv tool dir)/ffmpeg-ai/bin/python" -c "import ffmpeg_ai.cli, os; assert os.environ['OPENROUTER_API_KEY'] == 'from-dotenv'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
