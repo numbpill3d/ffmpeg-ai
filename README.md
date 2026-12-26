@@ -36,12 +36,24 @@ output includes a thumbnail jpeg and a machine-readable run report alongside the
 requires python 3.11+, ffmpeg on your `$PATH`, and [uv](https://github.com/astral-sh/uv).
 
 ```bash
-git clone https://github.com/numbpill3d/ffmpeg-ai.git
-cd ffmpeg-ai
-uv pip install -e ".[dev]"
+uv tool install git+https://github.com/numbpill3d/ffmpeg-ai@v0.1.0
 ```
 
-copy `.env.example` to `.env` and add your openrouter key:
+or grab the wheel from the [releases page](https://github.com/numbpill3d/ffmpeg-ai/releases).
+
+> `pip install ffmpeg-ai` gets you a **different, unrelated project** that has the same name on pypi. use the command above.
+
+then set your openrouter key, either as an environment variable (`export OPENROUTER_API_KEY=...`) or in a `.env` file in the folder you run it from.
+
+to work on the code instead:
+
+```bash
+git clone https://github.com/numbpill3d/ffmpeg-ai.git
+cd ffmpeg-ai
+uv venv && uv pip install -e ".[dev]"
+```
+
+copy `.env.example` to `.env` and add your key:
 
 ```bash
 cp .env.example .env

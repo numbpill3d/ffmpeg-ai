@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Optional
 
 import typer
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 from rich import box
 from rich.columns import Columns
 from rich.panel import Panel
@@ -25,7 +25,8 @@ from .ai.openrouter import FREE_MODELS, STYLE_PRESETS
 from .ai.tts import VOICES, STYLE_VOICE_MAP
 from .video.shorts import MODES
 
-load_dotenv()
+load_dotenv()  # source checkout
+load_dotenv(find_dotenv(usecwd=True))  # installed as a tool: .env in the current folder
 
 _JOB_CACHE = Path.home() / ".cache" / "ffmpeg-ai" / "jobs"
 
